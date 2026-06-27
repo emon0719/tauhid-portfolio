@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liquid Glass Agency | Abdullah Al Emon</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;600;800&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/framer-motion@11.11.13/dist/framer-motion.js"></script>
+    <style>
+        :root {
+            --bg: oklch(12% 0.01 240);
+            --surface: oklch(20% 0.02 240 / 0.4);
+            --fg: oklch(98% 0.005 240);
+            --muted: oklch(60% 0.01 240);
+            --border: oklch(100% 0 0 / 0.12);
+            --accent: oklch(70% 0.12 210);
+            
+            --font-display: 'Archivo', sans-serif;
+            --font-serif: 'Instrument Serif', serif;
+            --font-body: 'Space Grotesk', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--fg);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .glass {
+            background: var(--surface);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--border);
+        }
+
+        .text-serif {
+            font-family: var(--font-serif);
+            font-style: italic;
+        }
+
+        .text-display {
+            font-family: var(--font-display);
+            letter-spacing: -0.02em;
+        }
+
+        .bg-mesh {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 20% 30%, oklch(25% 0.08 250 / 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, oklch(20% 0.05 220 / 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, oklch(15% 0.02 240) 0%, var(--bg) 100%);
+        }
+
+        .liquid-blob {
+            position: absolute;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.4;
+            animation: move 20s infinite alternate;
+        }
+
+        @keyframes move {
+            from { transform: translate(0, 0) scale(1); }
+            to { transform: translate(100px, 50px) scale(1.2); }
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { motion } = Motion;
+
+        const Navbar = () => (
+            <motion.nav 
+                initial={{ y: -100 }}
+                animate={{ y: 0 }}
+                className="fixed top-0 left-0 w-full z-50 px-6 py-4 flex justify-between items-center"
+            >
+                <div className="text-xl font-bold text-display">LIQUID GLASS.</div>
+                <div className="glass px-6 py-2 rounded-full flex gap-8 text-sm font-medium">
+                    <a href="portfolio.html" className="hover:text-accent transition-colors">Work</a>
+                    <a href="#" className="hover:text-accent transition-colors">Agency</a>
+                    <a href="services.html" className="hover:text-accent transition-colors">Services</a>
+                    <a href="#" className="hover:text-accent transition-colors">Contact</a>
+                </div>
+                <button className="glass px-5 py-2 rounded-full text-sm font-semibold hover:bg-white hover:text-black transition-all">
+                    Start a Project
+                </button>
+            </motion.nav>
+        );
+
+        const Hero = () => (
+            <section className="relative min-h-screen flex flex-col justify-center items-center px-6 pt-32 pb-20">
+                <div className="liquid-blob w-[500px] h-[500px] bg-accent top-[-100px] left-[-100px]" />
+                <div className="liquid-blob w-[400px] h-[400px] bg-blue-500 bottom-[-100px] right-[-100px]" />
+                
+                <motion.div 
+                    initial={{ opacity: 0, y: 30 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 1 }}
+                    className="text-center max-w-5xl"
+                >
+                    <span className="text-accent uppercase tracking-widest text-xs font-bold mb-6 block">Premium Design Agency</span>
+                    <h1 className="text-7xl md:text-9xl font-extrabold text-display leading-tight mb-8">
+                        CRAFTING <span className="text-serif font-light italic">Digital</span> LIQUIDITY
+                    </h1>
+                    <p className="text-lg md:text-xl text-muted max-w-2xl mx-auto mb-12 font-light leading-relaxed">
+                        We blend high-fidelity aesthetics with fluid user experiences. Transforming brands into cinematic digital legacies.
+                    </p>
+                    <div className="flex gap-4 justify-center">
+                        <motion.button 
+                            whileHover={{ scale: 1.05 }}
+                            whileTap={{ scale: 0.95 }}
+                            className="bg-white text-black px-8 py-4 rounded-full font-bold text-lg"
+                        >
+                            Explore Our Work
+                        </motion.button>
+                        <motion.button 
+                            whileHover={{ scale: 1.05 }}
+                            whileTap={{ scale: 0.95 }}
+                            className="glass px-8 py-4 rounded-full font-bold text-lg"
+                        >
+                            Our Process
+                        </motion.button>
+                    </div>
+                </motion.div>
+                
+                <motion.div 
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 1, duration: 1 }}
+                    className="mt-20 w-full max-w-6xl aspect-video glass rounded-3xl overflow-hidden relative group"
+                >
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10" />
+                    <div className="absolute bottom-8 left-8 z-20">
+                        <h3 className="text-2xl font-bold mb-2">Portfolio 2026</h3>
+                        <p className="text-sm text-muted">A collection of fluid experiences</p>
+                    </div>
+                    <div className="w-full h-full bg-[url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1920&auto=format&fit=crop')] bg-cover bg-center group-hover:scale-105 transition-transform duration-[3s]" />
+                </motion.div>
+            </section>
+        );
+
+        const ServiceCard = ({ title, description, icon }) => (
+            <motion.div 
+                whileHover={{ y: -10 }}
+                className="glass p-8 rounded-3xl flex flex-col gap-6 group hover:border-accent transition-colors"
+            >
+                <div className="w-12 h-12 rounded-xl bg-accent/20 flex items-center justify-center text-accent text-2xl group-hover:bg-accent group-hover:text-black transition-colors">
+                    {icon}
+                </div>
+                <div>
+                    <h3 className="text-2xl font-bold mb-3">{title}</h3>
+                    <p className="text-muted leading-relaxed font-light">{description}</p>
+                </div>
+            </motion.div>
+        );
+
+        const Services = () => (
+            <section className="px-6 py-32 max-w-7xl mx-auto">
+                <div className="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
+                    <div className="max-w-2xl">
+                        <span className="text-accent uppercase tracking-widest text-xs font-bold mb-4 block">Our Expertise</span>
+                        <h2 className="text-5xl md:text-6xl font-bold text-display">Design that <span className="text-serif">flows</span> with your vision.</h2>
+                    </div>
+                    <p className="text-muted max-w-sm font-light">
+                        We specialize in high-end UI/UX, brand identity, and cinematic digital storytelling.
+                    </p>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <ServiceCard 
+                        title="UI/UX Design"
+                        description="Creating intuitive, glass-inspired interfaces that guide users with fluid precision."
+                        icon="✦"
+                    />
+                    <ServiceCard 
+                        title="Brand Strategy"
+                        description="Forging cinematic brand identities that resonate in a saturated digital landscape."
+                        icon="◈"
+                    />
+                    <ServiceCard 
+                        title="Motion Graphics"
+                        description="Animating the digital world with natural, liquid-like transitions and micro-interactions."
+                        icon="≋"
+                    />
+                </div>
+            </section>
+        );
+
+        const WorkItem = ({ title, category, image }) => (
+            <motion.div 
+                className="group cursor-pointer"
+                whileHover="hover"
+            >
+                <div className="relative aspect-[4/5] rounded-3xl overflow-hidden mb-6">
+                    <motion.div 
+                        variants={{ hover: { scale: 1.05 } }}
+                        transition={{ duration: 0.8 }}
+                        className="w-full h-full bg-cover bg-center"
+                        style={{ backgroundImage: `url(${image})` }}
+                    />
+                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <button className="glass px-6 py-3 rounded-full font-bold">View Case Study</button>
+                    </div>
+                </div>
+                <h3 className="text-xl font-bold mb-1">{title}</h3>
+                <p className="text-sm text-muted uppercase tracking-wider">{category}</p>
+            </motion.div>
+        );
+
+        const Portfolio = () => (
+            <section className="px-6 py-32 bg-white/5">
+                <div className="max-w-7xl mx-auto">
+                    <div className="text-center mb-20">
+                        <h2 className="text-6xl md:text-8xl font-bold text-display mb-8">Selected <span className="text-serif">Works</span></h2>
+                        <div className="w-20 h-[1px] bg-accent mx-auto" />
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+                        <WorkItem title="Ethereal OS" category="UI/UX Design" image="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?q=80&w=800&auto=format&fit=crop" />
+                        <WorkItem title="Lumina Brand" category="Branding" image="https://images.unsplash.com/photo-1614850523296-e8c041de43a8?q=80&w=800&auto=format&fit=crop" />
+                        <WorkItem title="Fluid Motion" category="Animation" image="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=800&auto=format&fit=crop" />
+                    </div>
+                </div>
+            </section>
+        );
+
+        const Footer = () => (
+            <footer className="px-6 py-20 border-t border-white/10">
+                <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-10">
+                    <div>
+                        <div className="text-2xl font-bold text-display mb-2">LIQUID GLASS.</div>
+                        <p className="text-muted text-sm font-light">© 2026 Liquid Glass Agency. All rights reserved.</p>
+                    </div>
+                    <div className="flex gap-8 text-sm font-medium uppercase tracking-widest text-muted">
+                        <a href="#" className="hover:text-white">Dribbble</a>
+                        <a href="#" className="hover:text-white">Behance</a>
+                        <a href="#" className="hover:text-white">LinkedIn</a>
+                        <a href="#" className="hover:text-white">Instagram</a>
+                    </div>
+                    <div className="text-right">
+                        <p className="text-xs uppercase tracking-widest text-accent font-bold mb-2">Based in Bangladesh</p>
+                        <p className="text-lg">hello@liquidglass.agency</p>
+                    </div>
+                </div>
+            </footer>
+        );
+
+        const App = () => (
+            <main className="relative">
+                <div className="bg-mesh" />
+                <Navbar />
+                <Hero />
+                <Services />
+                <Portfolio />
+                
+                <section className="px-6 py-40 text-center">
+                    <motion.h2 
+                        initial={{ opacity: 0, scale: 0.9 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
+                        className="text-7xl md:text-9xl font-bold text-display leading-none mb-12"
+                    >
+                        READY TO <span className="text-serif">Flow?</span>
+                    </motion.h2>
+                    <button className="bg-white text-black px-12 py-6 rounded-full font-black text-2xl hover:scale-105 transition-transform">
+                        LET'S TALK
+                    </button>
+                </section>
+                
+                <Footer />
+            </main>
+        );
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
